@@ -159,7 +159,7 @@ export default function PartnerLocationsPage() {
           </div>
         )}
         <p className="col-muted" style={{ marginTop: 10, fontSize: 13 }}>
-          Missing locality page? Create it first under Catalogue → Cities (Add city), then add it here. Nothing is created automatically.
+          Locality not in the list? Add it under <Link href="/admin/localities">Catalogue → Localities</Link> (it then shows here and in the request dropdowns). Its pages are still created only when a partner serves it.
         </p>
       </FormCard>
 

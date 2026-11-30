@@ -73,6 +73,7 @@ const NAV = [
       { href: "/admin/category_edits", icon: FolderTree, name: "Categories" },
       { href: "/admin/services", icon: Wrench, name: "Services" },
       { href: "/admin/city_edits", icon: MapPin, name: "Cities" },
+      { href: "/admin/localities", icon: MapPin, name: "Localities" },
       { href: "/admin/store_locator", icon: Store, name: "Store Locator" },
       { href: "/admin/city_category", icon: FileText, name: "Pages" },
     ],

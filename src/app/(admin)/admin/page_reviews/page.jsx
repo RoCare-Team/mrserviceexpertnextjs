@@ -51,13 +51,19 @@ export default function PageReviewsPage() {
       if (d.success) {
         setReviews(d.reviews || []);
         setPages(d.pages || []);
-      } else setToast({ tone: "error", message: d.message });
+      } else setToast({ type: "error", message: d.message });
     } catch (e) {
-      setToast({ tone: "error", message: e.message });
+      setToast({ type: "error", message: e.message });
     } finally {
       setLoading(false);
     }
   }, []);
+
+  useEffect(() => {
+    if (!toast) return;
+    const t = setTimeout(() => setToast(null), 4000);
+    return () => clearTimeout(t);
+  }, [toast]);
 
   useEffect(() => {
     load();
@@ -86,14 +92,14 @@ export default function PageReviewsPage() {
       const d = await res.json();
       if (!d.success) {
         setErrors(d.errors || {});
-        setToast({ tone: "error", message: d.message });
+        setToast({ type: "error", message: d.message });
         return;
       }
-      setToast({ tone: "success", message: d.message });
+      setToast({ type: "success", message: d.message });
       setEditing(null);
       load();
     } catch (e) {
-      setToast({ tone: "error", message: e.message });
+      setToast({ type: "error", message: e.message });
     } finally {
       setSaving(false);
     }
@@ -103,10 +109,10 @@ export default function PageReviewsPage() {
     setSaving(true);
     try {
       const d = await (await fetch(`/api/admin/page_reviews?id=${deleting.id}`, { method: "DELETE" })).json();
-      setToast({ tone: d.success ? "success" : "error", message: d.message });
+      setToast({ type: d.success ? "success" : "error", message: d.message });
       if (d.success) load();
     } catch (e) {
-      setToast({ tone: "error", message: e.message });
+      setToast({ type: "error", message: e.message });
     } finally {
       setSaving(false);
       setDeleting(null);
