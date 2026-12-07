@@ -8,6 +8,7 @@ import PartnerSidebar, { SIDEBAR_MAX } from "@/app/components/partners/PartnerSi
 import { getPagePartners } from "@/app/components/partners/pagePartners";
 import { pageRobots } from "@/lib/localities";
 import { getPageReviews } from "@/lib/pageReviews";
+import { getPageFaqs } from "@/lib/pageFaqs";
 
 export const dynamic = "force-dynamic"; // always read fresh from the DB
 
@@ -109,6 +110,7 @@ export default async function Page({ params }) {
   });
   const showGrid = partners && partners.first.total > SIDEBAR_MAX;
   const reviews = await getPageReviews(`${city}/${brand}/${cat}`);
+  const faqs = await getPageFaqs(`${city}/${brand}/${cat}`);
 
   return (
     <ServicePage
@@ -120,6 +122,7 @@ export default async function Page({ params }) {
       partnerSidebar={<PartnerSidebar data={partners} />}
       partnerSection={showGrid ? <PartnerListingSection data={partners} /> : null}
       reviews={reviews}
+      faqs={faqs}
     />
   );
 }

@@ -14,14 +14,14 @@ import LeadPopup from "@/app/components/public/LeadPopup";
 import LeadFormCard from "@/app/components/public/LeadFormCard";
 import { ReviewCards, reviewSchema } from "@/app/components/public/Reviews";
 import { Container, Section, ServiceHero, TwoThirds, Card, CardTitle, Faq, LinkCloud } from "@/app/components/public/ui";
-import { faqItemsFor } from "./serviceSchemas";
+import { faqItemsFor, faqSchema } from "./serviceSchemas";
 
 /**
  * /{city}/{brand}/{cat} — e.g. /delhi/kent/ro-water-purifier. Same layout as
  * the city+category page: hero, services (2/3) + sticky cart & partners (1/3),
  * FAQ, about copy and the brand / city / category link clouds.
  */
-export default function ServicePage({ city, brand, cat, pagedata, aiContent, partnerSection = null, partnerSidebar = null, reviews = [] }) {
+export default function ServicePage({ city, brand, cat, pagedata, aiContent, partnerSection = null, partnerSidebar = null, reviews = [], faqs = [] }) {
   const citySlug = (city || "").toLowerCase();
   const catSlug = (cat || "").toLowerCase();
 
@@ -55,7 +55,8 @@ export default function ServicePage({ city, brand, cat, pagedata, aiContent, par
   const catName = (pagedata?.categoryname || cat?.replace(/-/g, " ") || "").replace(/\s*services?\s*$/i, "").trim();
   const cityName = pagedata?.cityname || pagedata?.city_name || city;
   const aiContentHeading = `${brandName} ${catName} Service in ${cityName}`.trim();
-  const faqItems = faqItemsFor({ content: pagedata?.content, city: cityName, cat: catSlug });
+  // Admin FAQs (lib/pageFaqs.js) replace the page's FAQs and add a matching FAQPage schema.
+  const faqItems = faqs.length ? faqs : faqItemsFor({ content: pagedata?.content, city: cityName, cat: catSlug });
 
   const otherCities = (pagedata?.related_cities || []).map((c) => ({ href: c.url, label: c.city_name, title: `${brandName} ${pagedata?.categoryname} in ${c.city_name}` }));
   const otherCategories = (pagedata?.related_categories || []).map((c) => ({ href: c.url, label: c.category_name, title: `${brandName} ${c.category_name} in ${cityName}` }));
@@ -70,6 +71,7 @@ export default function ServicePage({ city, brand, cat, pagedata, aiContent, par
   return (
     <>
       {ratingSchema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ratingSchema) }} />}
+      {faqs.length > 0 && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(faqs)) }} />}
       <Container className="pt-4 sm:pt-6">
         <ServiceHero
           compact

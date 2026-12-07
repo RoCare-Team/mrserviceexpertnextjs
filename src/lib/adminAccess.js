@@ -54,6 +54,7 @@ const PAGE_MODULES = {
   "blog-categories": "content",
   other_cities: "content",
   page_reviews: "content",
+  page_faqs: "content",
   ai_content: "ai",
   redirects: "redirects",
 };
@@ -81,6 +82,7 @@ const API_MODULES = {
   blog_category: "content",
   other_cities: "content",
   page_reviews: "content",
+  page_faqs: "content",
   ai_content: "ai",
 };
 

@@ -32,6 +32,9 @@ const crumbs = (name, items) => ({
   itemListElement: items.map(([n, item], i) => ({ "@type": "ListItem", position: i + 1, name: n, item })),
 });
 
+/** FAQPage JSON-LD from [{ q, a }] (admin FAQs, lib/pageFaqs.js). */
+export const faqSchema = (items) => faq(items.map((f) => [f.q, f.a]));
+
 export function schemasFor(city, cat) {
   const out = [];
 
