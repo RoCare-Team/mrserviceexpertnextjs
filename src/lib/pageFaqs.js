@@ -1,6 +1,5 @@
-// FAQs per service page (table page_faqs, migration 014), managed from
-// /admin/page_faqs. A page with active FAQs here shows exactly these; others
-// keep their current (content / default) FAQs.
+// Admin-managed FAQs (table page_faqs, migration 014). Used for the home page
+// (page_url "home", /admin/page_faqs); service pages keep the FAQs from their content.
 
 import db from "@/lib/db";
 import { normalizePageUrl } from "@/lib/pageReviews";

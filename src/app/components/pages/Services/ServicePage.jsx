@@ -15,7 +15,7 @@ import LeadFormCard from "@/app/components/public/LeadFormCard";
 import { ReviewCards, reviewSchema, withoutFixedRatings } from "@/app/components/public/Reviews";
 import { Container, Section, ServiceHero, TwoThirds, Card, CardTitle, Faq, LinkCloud } from "@/app/components/public/ui";
 import { serviceGroupFor } from "@/lib/homeCare";
-import { schemasFor, faqItemsFor, faqSchema } from "./serviceSchemas";
+import { schemasFor, faqItemsFor } from "./serviceSchemas";
 
 const SITE_URL = "https://www.mrserviceexpert.com";
 
@@ -25,7 +25,7 @@ const SITE_URL = "https://www.mrserviceexpert.com";
  * `partnerSidebar` / `partnerSection` are server-rendered by the route and
  * passed in; `children` is any extra server content (stores, city extras).
  */
-export default function ServicePage({ pagedata, city, cat, aiContent, partnerSection = null, partnerSidebar = null, reviews = [], faqs = [], children = null }) {
+export default function ServicePage({ pagedata, city, cat, aiContent, partnerSection = null, partnerSidebar = null, reviews = [], children = null }) {
   const [cartChanged, setCartChanged] = useState(false);
   const [cartLoaded, setCartLoaded] = useState(false);
   const [addedServices, setAddedServices] = useState([]);
@@ -72,13 +72,10 @@ export default function ServicePage({ pagedata, city, cat, aiContent, partnerSec
     })
     .filter(Boolean);
   // A page with admin reviews rates itself from them; others keep their schema as is.
-  const ratedSchemas = reviews.length
+  const schemas = reviews.length
     ? [...withoutFixedRatings(baseSchemas), reviewSchema({ reviews, name: `${pagedata?.category_name || catName} in ${cityName}`, path: `${city}/${cat}` })]
     : baseSchemas;
-  // Admin FAQs (lib/pageFaqs.js) replace the page's FAQs and its FAQPage schema;
-  // without them the page keeps its current FAQs and schemas unchanged.
-  const schemas = faqs.length ? [...ratedSchemas.filter((s) => s["@type"] !== "FAQPage"), faqSchema(faqs)] : ratedSchemas;
-  const faqItems = faqs.length ? faqs : faqItemsFor({ content: pagedata?.content, city: cityName, cat });
+  const faqItems = faqItemsFor({ content: pagedata?.content, city: cityName, cat });
   const brands = (pagedata?.brands || []).map((b) => ({
     href: `/${city}/${b.brand_url}/${cat}`,
     label: b.brand_name,

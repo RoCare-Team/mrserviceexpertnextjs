@@ -12,7 +12,6 @@ import { getPagePartners } from "@/app/components/partners/pagePartners";
 import { Container, Section } from "@/app/components/public/ui";
 import { pageRobots } from "@/lib/localities";
 import { getPageReviews } from "@/lib/pageReviews";
-import { getPageFaqs } from "@/lib/pageFaqs";
 
 export const dynamic = "force-dynamic"; // always read fresh from the DB
 
@@ -117,7 +116,6 @@ export default async function Page({ params }) {
   const partners = await getPagePartners({ cityUrl: city, categoryUrl: cat, cityName: data?.city_name, categoryName: data?.category_name });
   const showGrid = partners && partners.first.total > SIDEBAR_MAX;
   const reviews = await getPageReviews(`${city}/${cat}`);
-  const faqs = await getPageFaqs(`${city}/${cat}`);
 
   return (
     <ServicePage
@@ -128,7 +126,6 @@ export default async function Page({ params }) {
       partnerSidebar={<PartnerSidebar data={partners} />}
       partnerSection={showGrid ? <PartnerListingSection data={partners} /> : null}
       reviews={reviews}
-      faqs={faqs}
     >
       {data?.stores?.length > 0 && (
         <Container>

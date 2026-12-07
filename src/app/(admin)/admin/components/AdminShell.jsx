@@ -86,7 +86,7 @@ const NAV = [
       { href: "/admin/blog-categories", icon: Newspaper, name: "Blog Categories" },
       { href: "/admin/other_cities", icon: Globe2, name: "Homepage Cities" },
       { href: "/admin/page_reviews", icon: Star, name: "Page Reviews" },
-      { href: "/admin/page_faqs", icon: HelpCircle, name: "Page FAQs" },
+      { href: "/admin/page_faqs", icon: HelpCircle, name: "Home FAQs" },
     ],
   },
   {
