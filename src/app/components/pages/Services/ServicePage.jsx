@@ -15,7 +15,7 @@ import LeadFormCard from "@/app/components/public/LeadFormCard";
 import { ReviewCards, reviewSchema, withoutFixedRatings } from "@/app/components/public/Reviews";
 import { Container, Section, ServiceHero, TwoThirds, Card, CardTitle, Faq, LinkCloud } from "@/app/components/public/ui";
 import { serviceGroupFor } from "@/lib/homeCare";
-import { schemasFor, faqItemsFor } from "./serviceSchemas";
+import { schemasFor, faqItemsFor, hasOwnFaqs, faqSchema } from "./serviceSchemas";
 
 const SITE_URL = "https://www.mrserviceexpert.com";
 
@@ -72,10 +72,13 @@ export default function ServicePage({ pagedata, city, cat, aiContent, partnerSec
     })
     .filter(Boolean);
   // A page with admin reviews rates itself from them; others keep their schema as is.
-  const schemas = reviews.length
+  const ratedSchemas = reviews.length
     ? [...withoutFixedRatings(baseSchemas), reviewSchema({ reviews, name: `${pagedata?.category_name || catName} in ${cityName}`, path: `${city}/${cat}` })]
     : baseSchemas;
   const faqItems = faqItemsFor({ content: pagedata?.content, city: cityName, cat });
+  // A page with its own six FAQs gets its FAQPage schema from them (the fixed
+  // one is dropped there only); every other page keeps its schemas unchanged.
+  const schemas = hasOwnFaqs(pagedata?.content) ? [...ratedSchemas.filter((s) => s["@type"] !== "FAQPage"), faqSchema(faqItems)] : ratedSchemas;
   const brands = (pagedata?.brands || []).map((b) => ({
     href: `/${city}/${b.brand_url}/${cat}`,
     label: b.brand_name,

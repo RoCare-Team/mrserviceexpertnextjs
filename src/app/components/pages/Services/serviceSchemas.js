@@ -144,8 +144,18 @@ export function schemasFor(city, cat) {
 }
 
 /** Visible FAQ rows: the five from the DB (with defaults) + RO extras. */
+/** A page fed with its own six FAQs (faqquestion6/faqanswer6, migration 015). */
+export const hasOwnFaqs = (content) => Boolean(content?.faqquestion6 && content?.faqanswer6);
+
+/** FAQPage schema from [{ q, a }] (client-safe). */
+export const faqSchema = (items) => faq(items.map((f) => [f.q, f.a]));
+
 export function faqItemsFor({ content, city, cat }) {
   const c = content || {};
+  // Six own FAQs (e.g. RO city pages from the FAQ sheet): show exactly those.
+  if (hasOwnFaqs(c)) {
+    return [1, 2, 3, 4, 5, 6].map((n) => ({ q: c[`faqquestion${n}`], a: c[`faqanswer${n}`] })).filter((f) => f.q && f.a);
+  }
   const items = [
     { q: c.faqquestion1 || "Do you provide AC repair for all brands in Delhi?", a: c.faqanswer1 || "Yes, we repair all major AC brands including LG, Samsung, Voltas, Daikin, Blue Star, and more." },
     { q: c.faqquestion2 || "Is gas refilling available for split and window ACs?", a: c.faqanswer2 || "Yes, we offer AC gas refilling, servicing, and installation for both split and window ACs." },

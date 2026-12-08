@@ -45,3 +45,4 @@ next-env.d.ts
 
 # bulk content import workbooks (scripts/make-content-templates.mjs)
 /content-templates/
+backups/

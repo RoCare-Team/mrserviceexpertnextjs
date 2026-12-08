@@ -11,6 +11,14 @@ import { Container, Section, Card, CardTitle, TrustStrip, Faq, btnPrimary, btnGh
 import { ReviewCards } from "./components/public/Reviews";
 import LatestBlogs from "./components/public/LatestBlogs";
 import { HOME_TESTIMONIALS } from "@/lib/homeTestimonials";
+import { HOME_FAQS } from "@/lib/homeFaqs";
+import { getPageFaqs } from "@/lib/pageFaqs";
+
+const faqSchemaFor = (items) => ({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: items.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+});
 
 // The Homepage Cities block is admin-managed, so the page is revalidated
 // instead of being frozen at build time. Five minutes keeps the homepage
@@ -56,23 +64,6 @@ const localBusinessSchema = {
   },
 };
 
-const FAQS = [
-  ["What home appliances do you service?", "Mr Service Expert offers repair, installation, and maintenance services for RO water purifiers, air conditioners, washing machines, and refrigerators."],
-  ["How can I book a service with Mr Service Expert?", "You can easily book a service by visiting our website at https://www.mrserviceexpert.com or by calling our customer care number."],
-  ["Do you provide doorstep service for RO water purifiers?", "Yes, Mr Service Expert offers doorstep service for all types of RO water purifiers, including installation, filter replacement, and maintenance."],
-  ["What types of air conditioners do you repair?", "We repair split ACs, window ACs, inverter ACs, and central air conditioning systems for residential and commercial clients."],
-  ["Do you repair front-load and top-load washing machines?", "Yes, we service all models and brands of front-load, top-load, and semi-automatic washing machines with expert technicians."],
-  ["Is there a warranty on your repair services?", "Yes, we provide a limited service warranty on most repairs. Warranty details are shared at the time of service booking."],
-  ["How much does an AC service cost?", "AC servicing starts from ₹399. The final cost depends on the type of service and any spare parts required."],
-  ["Are your technicians verified?", "Yes, all Mr Service Expert technicians are background-verified, trained, and experienced in appliance repair and servicing."],
-];
-
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: FAQS.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })),
-};
-
 const breadcrumbSchema = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
@@ -98,12 +89,15 @@ const STATS = [
   { icon: MapPin, value: "1500+", label: "Cities served", hint: "Doorstep service across India" },
 ];
 
-export default function Home() {
+export default async function Home() {
+  // Admin-managed home FAQs if saved, else the defaults; the schema uses the same list.
+  const saved = await getPageFaqs("home");
+  const faqs = saved.length ? saved : HOME_FAQS.map(([q, a]) => ({ q, a }));
   return (
     <>
       <script dangerouslySetInnerHTML={{ __html: GTM }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchemaFor(faqs)) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
 
       {/* ---------------- Hero ---------------- */}
@@ -274,7 +268,7 @@ export default function Home() {
       {/* ---------------- FAQ (same list as the FAQPage schema above) ---------------- */}
       <Container>
         <Section className="!pt-0">
-          <Faq id="home-faq" title="Frequently asked questions" subtitle="Quick answers about booking, pricing and our services" items={FAQS.map(([q, a]) => ({ q, a }))} />
+          <Faq id="home-faq" title="Frequently asked questions" subtitle="Quick answers about booking, pricing and our services" items={faqs} />
         </Section>
       </Container>
 
