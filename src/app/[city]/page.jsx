@@ -3,6 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import { getAllCities, getAllCategories, getPageByUrl } from "@/lib/cityData";
 import PopularCities from "@/app/components/popularCities/PopularCities";
 import { Container, Section, LinkCloud } from "@/app/components/public/ui";
+import HappinessGuarantee from "@/app/components/public/HappinessGuarantee";
 
 export async function generateStaticParams() {
   try {
@@ -104,6 +105,15 @@ export default async function Page({ params }) {
   return (
     <>
       <CityPage city={lowercaseCity} cityData={data} />
+
+      {/* Service landing pages (/ac, /ro-water-purifier …) get the guarantee strip; city pages don't. */}
+      {data.type === "category" && (
+        <Container>
+          <Section>
+            <HappinessGuarantee />
+          </Section>
+        </Container>
+      )}
 
       <Container>
         <Section className="!pt-0 flex flex-col gap-4">
