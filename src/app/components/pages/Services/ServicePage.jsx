@@ -12,6 +12,7 @@ import CollapsibleHtml from "@/app/components/collapsibleHtml/CollapsibleHtml";
 import PopularCities from "@/app/components/popularCities/PopularCities";
 import LeadPopup from "@/app/components/public/LeadPopup";
 import LeadFormCard from "@/app/components/public/LeadFormCard";
+import HappinessGuarantee from "@/app/components/public/HappinessGuarantee";
 import { ReviewCards, reviewSchema, withoutFixedRatings } from "@/app/components/public/Reviews";
 import { Container, Section, ServiceHero, TwoThirds, Card, CardTitle, Faq, LinkCloud } from "@/app/components/public/ui";
 import { serviceGroupFor } from "@/lib/homeCare";
@@ -159,6 +160,12 @@ export default function ServicePage({ pagedata, city, cat, aiContent, partnerSec
       )}
 
       {children}
+
+      <Container>
+        <Section>
+          <HappinessGuarantee />
+        </Section>
+      </Container>
 
       {reviews.length > 0 && (
         <Container>
